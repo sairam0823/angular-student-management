@@ -1,0 +1,20 @@
+<form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2>{{ student() ? 'Edit Student' : 'Add Student' }}</h2>
+
+  <label>Full Name <input formControlName="fullName" /></label>
+  @if (invalid('fullName')) { <small>Enter at least 2 characters.</small> }
+
+  <label>Email <input type="email" formControlName="email" /></label>
+  @if (invalid('email')) { <small>Enter a valid email, such as name&#64;example.com.</small> }
+
+  <label>Course <input formControlName="course" /></label>
+  @if (invalid('course')) { <small>Course is required.</small> }
+
+  <label>Age <input type="number" formControlName="age" /></label>
+  @if (invalid('age')) { <small>Age must be a whole number from 16 to 100.</small> }
+
+  @if (error) { <p class="error">{{ error }}</p> }
+
+  <button type="submit">{{ student() ? 'Save changes' : 'Add student' }}</button>
+  @if (student()) { <button type="button" class="secondary" (click)="cancelled.emit()">Cancel</button> }
+</form>
